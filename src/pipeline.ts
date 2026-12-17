@@ -222,7 +222,12 @@ function toClaims(draft: TailoredDraft, base: BaseResume, warnings: string[]): C
       bullets.forEach((b, i) => claims.push({ path: `${entry.id}.${i}`, kind: "bullet", owner: entry.id, ...b }));
     }
   }
-  draft.skills.forEach((g, i) => {
+  // Languages, degrees, and certifications are printed in their own sections.
+  const listedElsewhere = (ids: string[]) => ids.length > 0 && ids.every((id) => /^(lang|edu|cert)\d+$/.test(id));
+  const groups = draft.skills
+    .map((g) => ({ ...g, skills: g.skills.filter((s) => !listedElsewhere(s.sources)) }))
+    .filter((g) => g.skills.length);
+  groups.forEach((g, i) => {
     if (g.name.trim()) {
       claims.push({ path: `skills.${i}.name`, kind: "group", text: g.name, sources: [...new Set(g.skills.flatMap((s) => s.sources))] });
     }

@@ -49,6 +49,13 @@ describe("runPipeline", () => {
     expect(r.interventions.map((i) => i.path)).toContain("exp1.0");
   });
 
+  it("does not repeat education or languages under skills", async () => {
+    const draft = structuredClone(fakeResponses.tailor[0]!);
+    draft.skills.push({ name: "Degrees", skills: [{ text: "Computer Science", sources: ["edu1"] }] });
+    const r = await runPipeline(fakeClient({ ...fakeResponses, tailor: [draft] }), { resume, job });
+    expect(r.resume.skills.map((g) => g.name)).toEqual(["Backend"]);
+  });
+
   it("ignores requirements that are not quoted from the posting", async () => {
     const analysis = structuredClone(fakeResponses.analyze[0]!);
     analysis.requirements[3]!.quote = "Must own a yacht";

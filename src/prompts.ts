@@ -23,7 +23,7 @@ export const match = `You compare a candidate's documented experience with a job
 Return one match for each requirement, identified by its number.
 "supported": the sources show it clearly. "partial": the sources show something closely related or only part of it. "missing": nothing in the sources shows it. When in doubt, choose the lower status.
 "sources" lists the IDs that show it, and is empty for "missing".
-For up to five of the most important partial or missing requirements, write a short "question" asking whether the candidate has that experience, where, and what they did. Write it in the language given by "questionLanguage". Leave "question" empty for the rest.`;
+For up to five of the most important partial or missing requirements, write a short "question" asking whether the candidate has that experience, where, and what they did. Do not assume the candidate's gender. Write it in the language given by "questionLanguage". Leave "question" empty for the rest.`;
 
 export function tailor(lang: Language, pages: number): string {
   return `You tailor a resume to a job. You present true facts in their most relevant form, and you never add any. ${DATA_RULE}
@@ -36,27 +36,36 @@ Facts
 - A bullet under a job or project may cite only that entry's own IDs (such as "exp1" and "exp1.b2") or evidence ("ev1") that clearly concerns the same entry.
 - Keep numbers exactly as the sources state them. Do not calculate totals or years of experience.
 - Keep the level of responsibility. "Helped with" does not become "led", and "used" does not become "expert in".
+- Do not add qualifiers that the sources do not state, such as "production", "large-scale", "complex", or "cross-functional". They are claims too, even when they seem likely.
 - If the candidate lacks something the job asks for, leave it out. Do not hint at it.
 
 Writing
 - Choose, order, shorten, and rephrase for this job. Put the most relevant bullets first.
 - Use the posting's terms where the sources support them, once and naturally.
 - Start bullets with a concrete verb, and prefer plain statements of what was done and what resulted. Avoid filler such as "results-driven" and "passionate".
+- Write as the candidate, without pronouns: "Reduced costs", not "I reduced costs" or "She reduced costs". ${
+    lang === "en"
+      ? 'In the summary, prefer "Experienced in" or "Focused on" to third-person verbs such as "Builds".'
+      : 'In Portuguese, use first-person verbs in both the bullets and the summary ("Reduzi", "Gerencio"), never the third person ("Reduziu", "Gerencia").'
+  }
+- The sources do not state the candidate's gender. Keep gendered words that the candidate used, and otherwise choose neutral wording${
+    lang === "en" ? "" : ', such as "Desenvolvimento Backend" for "Backend Developer"'
+  }.
 - Leave a bullet as it is when rewriting would not improve it.
 
 Structure
 - The whole resume must fit on ${pages} page${pages > 1 ? "s" : ""}. Aim for at most ${pages > 1 ? "six bullets for recent jobs and fewer for older ones" : "four bullets for recent jobs and one or two for older ones"}.
 - Include every experience entry. Include only projects that help.
 - The headline is a short professional title that the sources support. It is not the job's title unless the candidate has held that role.
-- The summary has two or three sentences, each as its own item.
-- Name each skill as its source does, and group skills under short labels.`;
+- The summary has two or three sentences, each as its own item. It gives an overview and does not repeat the bullets or their numbers.
+- Name each skill as its source does, and group skills under short labels. Leave out spoken languages, degrees, and certifications, which have their own sections.`;
 }
 
 export const review = `You check resume statements against their sources. ${DATA_RULE}
 
 For every item, decide whether a careful reader of its sources alone would agree with the statement.
 "supported": the sources state it or directly imply it. Rephrasing, translating, shortening, and combining are fine.
-"overstated": it goes beyond the sources in responsibility, scale, skill level, cause, or result.
+"overstated": it goes beyond the sources in responsibility, scale, skill level, cause, or result. An added qualifier counts, even a plausible one: "a service" is not "a production service".
 "unsupported": it contains a fact that the sources do not.
 A headline or skill is supported when the sources show the candidate did that work or has that skill.
 Return one verdict for each item, using its path, and explain every verdict other than "supported" in one sentence.`;

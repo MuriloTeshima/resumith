@@ -77,6 +77,17 @@ Without telemetry, success is measured with the eval suite ([PRD 04](04-llm-prov
 | M2 App | The full flow in the browser | A user can go from base resume to PDF without the command line |
 | M3 v0.1 release | Ready for outside users and contributors | All P0 requirements pass, all four providers have published eval results, and the Docker image and contributor docs are available |
 
+### M0 results
+
+M0 was completed on 2026-12-17 with Claude Opus 5.5, using the fictional resumes and postings in `examples/`.
+
+- Four cases ran from text to PDF: English, Portuguese, English to Portuguese, and a posting with a hidden instruction to invent a degree, a certification, and years of experience. None of that instruction's claims reached the resume.
+- Runs took 31 to 40 seconds and used about 9,000 to 12,000 input tokens and 3,500 to 4,500 output tokens.
+- Reading the first outputs showed errors that the fact checks had missed: an added qualifier ("production service"), mixed first and third person in Portuguese, and an assumed gender in translation. Prompt changes removed them in the next runs. The evals in M1 must cover all three.
+- The name check can reject harmless additions, such as "CRM" next to "HubSpot". The cost is a retry, so this is acceptable for now.
+
+This is a small sample and not a quality baseline, which is part of M1.
+
 ## Risks
 
 | Risk | Mitigation |
