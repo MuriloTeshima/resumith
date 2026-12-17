@@ -1,0 +1,8 @@
+node_modules/
+out/
+.env
+.env.*
+!.env.example
+# Put real resumes and postings here; never commit them.
+personal/
+.DS_Store

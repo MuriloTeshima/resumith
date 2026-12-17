@@ -1,0 +1,33 @@
+{
+  "name": "resumith",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tailors a resume to a job posting without inventing facts",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "packageManager": "pnpm@11.13.0",
+  "scripts": {
+    "m0": "node --env-file-if-exists=.env --import tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@expo-google-fonts/source-sans-3": "^0.4.2",
+    "@expo-google-fonts/source-serif-4": "^0.4.2",
+    "@react-pdf/renderer": "^4.9.2",
+    "react": "^19.3.1",
+    "tsx": "^4.23.16",
+    "unpdf": "^3.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
