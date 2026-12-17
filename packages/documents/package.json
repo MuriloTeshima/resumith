@@ -1,0 +1,12 @@
+{
+  "name": "@resumith/documents",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "mammoth": "^1.13.1",
+    "unpdf": "^3.1.0"
+  }
+}

@@ -2,7 +2,7 @@
 
 Resumith tailors your resume to a specific job posting and exports it as a PDF, without inventing facts. It runs on your own machine with your own LLM key.
 
-**Status:** early development. Today it is a command-line prototype that works with Anthropic models. The web app and other providers are planned in the [PRDs](docs/prd/README.md).
+**Status:** early development. The web app and the command line work with Anthropic models. Saved history, other providers, more templates, and a Docker image are planned in the [PRDs](docs/prd/README.md).
 
 ## How it works
 
@@ -14,33 +14,53 @@ Resumith tailors your resume to a specific job posting and exports it as a PDF, 
 
 Employers, job titles, dates, education, and contact details are copied from your resume and never written by the model. The checks can still miss subtle exaggeration, so read the result before you send it.
 
-## Try it
+## Run it
 
 You need Node.js 22.9 or later and [pnpm](https://pnpm.io).
 
 ```sh
 pnpm install
-pnpm m0 --fake   # bundled example with fixed responses, no key needed
+pnpm dev:example   # bundled example with fixed responses, no key needed
 ```
 
-To use your own resume, sign in with Anthropic's `ant auth login`, or copy `.env.example` to `.env` and add an API key. Usage is billed to your Anthropic account.
+To use your own resume, sign in with Anthropic's `ant auth login`, or copy `.env.example` to `.env` and add an API key. Usage is billed to your Anthropic account. Then start the app and open http://localhost:3000:
 
 ```sh
-pnpm m0 --resume personal/resume.md --job personal/job.md
+pnpm build
+pnpm start
 ```
 
-The results go to `out/`: `resume.pdf`, `report.md`, and `result.json`. Git ignores both `out/` and `personal/`. Run `pnpm m0 --help` for all options, including the output language and page count.
+The app has no login and accepts connections only from your own computer. Do not expose it to a network.
+
+### Command line
+
+```sh
+pnpm cli --resume personal/resume.pdf --job personal/job.md
+```
+
+The results go to `out/`: `resume.pdf`, `report.md`, and `result.json`. Git ignores both `out/` and `personal/`. Run `pnpm cli --help` for all options.
 
 ## Privacy
 
-Your resume and the posting are sent to Anthropic and nowhere else. There is no telemetry. Contact details are sent only in the step that reads your resume.
+Your resume and the posting are sent to Anthropic and nowhere else. There is no telemetry. The web app keeps your work in the browser tab and deletes it when you close the tab. Contact details are sent only in the step that reads your resume.
 
 ## Development
 
 ```sh
+pnpm dev         # web app with live reload
 pnpm test
 pnpm typecheck
+pnpm e2e         # browser tests; first run: cd apps/web && pnpm exec playwright install chromium-headless-shell
 ```
+
+| Folder | Contents |
+| --- | --- |
+| `packages/core` | Resume schema, pipeline steps, prompts, fact checks |
+| `packages/llm` | Anthropic client, and a fake client for tests |
+| `packages/documents` | Text extraction from PDF and DOCX |
+| `packages/templates` | PDF template |
+| `apps/web` | Next.js app |
+| `apps/cli` | Command line |
 
 The tests need no key. Use only fictional people in examples and tests.
 

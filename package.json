@@ -10,24 +10,19 @@
   },
   "packageManager": "pnpm@11.13.0",
   "scripts": {
-    "m0": "node --env-file-if-exists=.env --import tsx src/cli.ts",
+    "dev": "pnpm --filter @resumith/web dev",
+    "dev:example": "RESUMITH_FAKE=1 pnpm --filter @resumith/web dev",
+    "build": "pnpm --filter @resumith/web build",
+    "start": "pnpm --filter @resumith/web start",
+    "cli": "node --env-file-if-exists=.env --import tsx apps/cli/src/cli.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.21.0",
-    "@expo-google-fonts/source-sans-3": "^0.4.2",
-    "@expo-google-fonts/source-serif-4": "^0.4.2",
-    "@react-pdf/renderer": "^4.9.2",
-    "react": "^19.3.1",
-    "tsx": "^4.23.16",
-    "unpdf": "^3.1.0",
-    "zod": "^4.6.7"
+    "e2e": "pnpm --filter @resumith/web e2e",
+    "typecheck": "tsc --noEmit && pnpm --filter @resumith/web typecheck"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.4",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "tsx": "^4.23.16"
   }
 }

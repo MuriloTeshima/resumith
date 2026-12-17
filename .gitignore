@@ -6,3 +6,8 @@ out/
 # Put real resumes and postings here; never commit them.
 personal/
 .DS_Store
+.next/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/

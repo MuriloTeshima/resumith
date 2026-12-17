@@ -88,6 +88,10 @@ M0 was completed on 2026-12-17 with Claude Opus 5.5, using the fictional resumes
 
 This is a small sample and not a quality baseline, which is part of M1.
 
+### Change of order
+
+The first web app was built before the M1 evals, so that testing happens through the interface. It covers the flow from resume to PDF. It does not yet include saved history, multiple resumes, regeneration of single items, Settings, or an instance password. The package structure from M1 is in place. The evals come next.
+
 ## Risks
 
 | Risk | Mitigation |

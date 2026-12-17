@@ -1,0 +1,13 @@
+{
+  "name": "@resumith/cli",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "dependencies": {
+    "@resumith/core": "workspace:*",
+    "@resumith/documents": "workspace:*",
+    "@resumith/llm": "workspace:*",
+    "@resumith/templates": "workspace:*"
+  }
+}

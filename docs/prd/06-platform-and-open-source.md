@@ -11,6 +11,7 @@ A TypeScript monorepo with one deployable Next.js app. Business logic lives in p
 ```text
 apps/
   web/          Next.js interface, API routes, and dependency setup
+  cli/          Command line
 packages/
   core/         Resume schema, pipeline, fact checks, interfaces
   llm/          Provider integrations and fake client
@@ -34,7 +35,7 @@ Dependency rules, enforced in CI:
 | Monorepo | pnpm workspaces with Turborepo | Common and fast |
 | Validation | Zod | One schema for types, API input, and LLM output |
 | Database | SQLite with Drizzle | No separate service to run |
-| Interface | Tailwind CSS with shadcn/ui | Accessible components that the project owns |
+| Interface | Tailwind CSS with native HTML controls | Accessible by default and few dependencies. Add a component library when a control needs one. |
 | Progress updates | Server-sent events | Simpler than WebSockets for one-way updates |
 | Tests | Vitest and Playwright | Unit and browser coverage |
 

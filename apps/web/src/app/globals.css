@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "@fontsource-variable/source-sans-3";
+@import "@fontsource-variable/source-serif-4";
+
+@theme {
+  --font-sans: "Source Sans 3 Variable", system-ui, sans-serif;
+  --font-doc: "Source Serif 4 Variable", Georgia, serif;
+  --color-canvas: #eef1f0;
+  --color-sheet: #ffffff;
+  --color-ink: #16211e;
+  --color-soft: #51605b;
+  --color-line: #cfd7d4;
+  --color-control: #7b8a85;
+  --color-pine: #0e5a49;
+  --color-pine-dark: #0a4437;
+  --color-mark: #d6eee4;
+  --color-warn: #6f4700;
+  --color-warn-bg: #fbf0d7;
+  --color-bad: #96201b;
+  --color-bad-bg: #fbe9e7;
+}
+
+@layer base {
+  html { color-scheme: light; accent-color: var(--color-pine); }
+  body { background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; overflow-x: clip; }
+  h1 { font-size: 1.625rem; line-height: 1.25; font-weight: 650; text-wrap: balance; outline: none; }
+  h2 { font-size: 1.1875rem; line-height: 1.35; font-weight: 650; }
+  ::selection { background: var(--color-mark); }
+  :focus-visible:not(h1) { outline: 2px solid var(--color-pine); outline-offset: 2px; }
+  button, label, summary, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-md border border-control bg-sheet px-3 py-2 placeholder:text-soft;
+    caret-color: var(--color-pine);
+    &:hover { border-color: var(--color-soft); }
+    &:focus-visible { outline-offset: 0; border-color: var(--color-pine); }
+    &[aria-invalid="true"] { border-color: var(--color-bad); }
+  }
+  textarea.field { @apply block resize-y; }
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center rounded-md border border-control bg-sheet px-4 font-semibold transition-colors duration-150;
+    &:hover:not(:disabled) { border-color: var(--color-ink); }
+    &:active:not(:disabled) { background: var(--color-canvas); }
+    &:disabled { opacity: 0.55; }
+  }
+  .btn-primary {
+    @apply border-pine bg-pine text-white;
+    &:hover:not(:disabled) { @apply border-pine-dark bg-pine-dark; }
+    &:active:not(:disabled) { @apply bg-ink; }
+  }
+  .link {
+    @apply inline-flex min-h-6 items-center font-semibold text-pine underline decoration-1 underline-offset-3;
+    &:hover { @apply text-pine-dark decoration-2; }
+  }
+  .sheet { @apply rounded-lg border border-line bg-sheet; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }

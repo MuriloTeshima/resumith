@@ -1,0 +1,13 @@
+{
+  "name": "@resumith/llm",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@resumith/core": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}
