@@ -125,7 +125,6 @@ export const t = {
     sizes: { A4: "A4", LETTER: "US Letter" },
     creating: "Creating the PDF…",
     download: "Download PDF",
-    open: "Open in a new tab",
     preview: "PDF preview",
     noPreview: "This browser can't show PDFs here. Download the file to read it.",
     pages: (n: number) => (n === 1 ? "One page" : `${n} pages`),

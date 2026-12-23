@@ -55,7 +55,7 @@ test("goes from a resume and a posting to a PDF", async ({ page }) => {
   const download = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download PDF" }).click();
   const file = await download;
-  expect(file.suggestedFilename()).toBe("dana-whitlock-larkspur-health-senior-backend-engineer.pdf");
+  expect(file.suggestedFilename()).toBe("Dana-Whitlock_Senior-Backend-Engineer_Larkspur-Health.pdf");
   const { text, pages } = await readPdf(new Uint8Array(await readFile(await file.path())));
   expect(pages).toHaveLength(1);
   for (const part of ["+1 555 0199", "Cut report time from 40 minutes", "Answered support tickets"]) expect(text).toContain(part);

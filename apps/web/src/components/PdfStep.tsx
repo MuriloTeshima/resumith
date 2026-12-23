@@ -8,10 +8,10 @@ import { ActionBar, Notice, StepHeading } from "./ui.tsx";
 
 const p = t.pdf;
 
-/** "name-company-title.pdf", with characters that are safe on every system. */
+/** "Name_Job-Title_Company.pdf", with characters that are safe on every system and in upload forms. */
 function fileName(parts: string[]): string {
-  const safe = parts.map((s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
-  return `${safe.filter(Boolean).join("-").slice(0, 100) || "resume"}.pdf`;
+  const safe = parts.map((s) => s.normalize("NFD").replace(/\p{M}/gu, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50).replace(/-$/, ""));
+  return `${safe.filter(Boolean).join("_") || "Resume"}.pdf`;
 }
 
 export function PdfStep({ state, back }: StepProps) {
@@ -57,7 +57,7 @@ export function PdfStep({ state, back }: StepProps) {
           // Without a viewer, the frame would start a download by itself.
           <p className="sheet grid min-h-[40dvh] flex-1 place-items-center p-4 text-center text-soft">{p.noPreview}</p>
         ) : pdf ? (
-          <iframe key={pdf.url} src={pdf.url} title={p.preview} className="min-h-[70dvh] w-full flex-1 rounded-lg border border-line bg-sheet" />
+          <iframe key={pdf.url} src={`${pdf.url}#toolbar=0`} title={p.preview} className="min-h-[70dvh] w-full flex-1 rounded-lg border border-line bg-sheet" />
         ) : error ? null : (
           <p role="status" className="sheet grid min-h-[70dvh] flex-1 place-items-center text-soft">{p.creating}</p>
         )}
@@ -65,8 +65,7 @@ export function PdfStep({ state, back }: StepProps) {
       <ActionBar>
         {pdf ? (
           <>
-            <a className="btn btn-primary" href={pdf.url} download={fileName([state.facts!.basics.name, analysis.company, analysis.title])}>{p.download}</a>
-            <a className="btn" href={pdf.url} target="_blank" rel="noreferrer">{p.open}</a>
+            <a className="btn btn-primary" href={pdf.url} download={fileName([state.facts!.basics.name, analysis.title, analysis.company])}>{p.download}</a>
           </>
         ) : null}
         <button type="button" className="btn" onClick={back}>{t.back}</button>
