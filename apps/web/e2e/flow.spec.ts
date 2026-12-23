@@ -12,7 +12,7 @@ const heading = (page: Page, name: string | RegExp) => expect(page.getByRole("he
 
 async function openReview(page: Page) {
   await page.goto("/");
-  await click(page, "Read my resume");
+  await click(page, "Go step by step");
   await click(page, "These facts are correct");
   await heading(page, /How you compare/);
   await click(page, "Write my resume");
@@ -24,7 +24,7 @@ test("goes from a resume and a posting to a PDF", async ({ page }) => {
   await heading(page, "Start with your resume and the job");
   await accessible(page);
   await shot(page, "1-start");
-  await click(page, "Read my resume");
+  await click(page, "Go step by step");
 
   await heading(page, "Check what was read from your resume");
   await expect(page.getByLabel("Employer").first()).toHaveValue("Northfold Payments");
@@ -64,6 +64,19 @@ test("goes from a resume and a posting to a PDF", async ({ page }) => {
   await shot(page, "5-pdf");
 });
 
+test("creates the resume in one action", async ({ page }) => {
+  await page.goto("/");
+  await click(page, "Create my resume");
+  await heading(page, "Your resume is ready");
+  await expect(page.getByRole("link", { name: "Download PDF" })).toBeVisible();
+  await accessible(page);
+  await click(page, "Back");
+  await heading(page, "Review every change");
+  await expect(page.getByText("5 statements failed and were corrected.")).toBeVisible();
+  await page.getByRole("navigation", { name: "Steps" }).getByRole("button", { name: "Resume and job" }).click();
+  await expect(page.getByRole("button", { name: "Open my resume" })).toBeVisible();
+});
+
 test("undoes edits, removals, and reverts", async ({ page }) => {
   await openReview(page);
   const item = page.locator('[data-path="exp1.0"]');
@@ -94,7 +107,7 @@ test("keeps the work after a reload", async ({ page }) => {
 test("explains problems and keeps the text", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Job posting").fill("Too short");
-  await click(page, "Read my resume");
+  await click(page, "Go step by step");
   await expect(page.getByText(/Job posting: this looks too short/)).toBeVisible();
   await expect(page.getByLabel("Job posting")).toBeFocused();
 
@@ -107,15 +120,15 @@ test("explains problems and keeps the text", async ({ page }) => {
 test("shows a server error, and lets the user cancel and retry", async ({ page }) => {
   await page.goto("/");
   await page.route("**/api/parse", (r) => r.fulfill({ contentType: "application/x-ndjson", body: '{"type":"step","step":"extract"}\n{"type":"error","message":"Out of credit."}\n' }));
-  await click(page, "Read my resume");
+  await click(page, "Go step by step");
   await expect(page.getByRole("alert").filter({ hasText: "Out of credit." })).toBeVisible();
   await page.unroute("**/api/parse");
   await page.route("**/api/parse", () => {});
-  await click(page, "Read my resume");
+  await click(page, "Go step by step");
   await expect(page.getByRole("status")).toHaveText("Reading your resume…");
   await click(page, "Cancel");
   await page.unroute("**/api/parse");
-  await click(page, "Read my resume");
+  await click(page, "Go step by step");
   await heading(page, "Check what was read from your resume");
 });
 
@@ -133,7 +146,7 @@ test("has no sideways scrolling on a phone", async ({ page }) => {
   await page.goto("/");
   await fits();
   await shot(page, "m1-start");
-  await click(page, "Read my resume");
+  await click(page, "Go step by step");
   await heading(page, "Check what was read from your resume");
   await fits();
   await shot(page, "m2-check");

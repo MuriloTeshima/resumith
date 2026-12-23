@@ -46,6 +46,7 @@ export function PdfStep({ state, back }: StepProps) {
   return (
     <div className="flex flex-1 flex-col">
       <StepHeading>{p.title}</StepHeading>
+      <p className="mt-1 max-w-[75ch] text-soft">{p.intro}</p>
       <div className="mt-4 space-y-3 empty:hidden">
         {pdf && pdf.pages > state.pages ? <Notice kind="warn">{p.tooLong(pdf.pages, state.pages)}</Notice> : null}
         {pdf?.problems.length ? <Notice kind="warn">{p.problems} {pdf.problems.join("; ")}</Notice> : null}

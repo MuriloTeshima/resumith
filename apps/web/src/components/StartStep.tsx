@@ -10,7 +10,7 @@ import { ActionBar, StepHeading } from "./ui.tsx";
 const problemWith = (field: string, text: string, min: number) =>
   text.trim().length < min ? t.start.short(field, min) : text.length > MAX_TEXT ? t.start.long(field, text.length - MAX_TEXT) : "";
 
-export function StartStep({ state, update, next, progress, error }: StepProps) {
+export function StartStep({ state, update, next, quick, progress, error }: StepProps) {
   const [checked, setChecked] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [fileError, setFileError] = useState("");
@@ -57,7 +57,8 @@ export function StartStep({ state, update, next, progress, error }: StepProps) {
         setChecked(true);
         const first = resumeProblem ? "resume" : jobProblem ? "job" : contextProblem ? "context" : null;
         if (first) document.getElementById(first)?.focus();
-        else next();
+        else if ((e.nativeEvent as SubmitEvent).submitter?.id === "stepwise") next();
+        else quick();
       }}
     >
       <StepHeading>{t.start.title}</StepHeading>
@@ -103,8 +104,9 @@ export function StartStep({ state, update, next, progress, error }: StepProps) {
       <ActionBar error={error}>
         {progress ?? (
           <>
-            <button type="submit" className="btn btn-primary" disabled={uploading}>{isCurrent.parsed(state) ? t.start.next : t.start.submit}</button>
-            <p className="max-w-[75ch] flex-1 basis-72 text-sm text-soft">{t.start.privacy}</p>
+            <button type="submit" className="btn btn-primary" disabled={uploading}>{isCurrent.tailored(state) ? t.start.open : t.start.submit}</button>
+            <button type="submit" id="stepwise" className="btn" disabled={uploading} aria-describedby="stepwise-hint">{t.start.stepwise}</button>
+            <p className="max-w-[75ch] flex-1 basis-72 text-sm text-soft"><span id="stepwise-hint">{t.start.stepwiseHint}</span> {t.start.privacy}</p>
           </>
         )}
       </ActionBar>

@@ -16,6 +16,8 @@ export type StepProps = {
   update: (patch: Partial<State>) => void;
   /** Applies a last change, runs what the next step needs, and opens it. */
   next: (patch?: Partial<State>) => void;
+  /** Runs every remaining step without stopping, and opens the PDF. */
+  quick: () => void;
   back: () => void;
   /** Replaces the actions while a request is running. */
   progress: React.ReactNode;
@@ -46,6 +48,42 @@ export function App({ problem, example }: { problem: string | null; example?: { 
     try {
       const { result, usage } = await runSteps<T>(path, body, (step) => setRunning((r) => [...(r ?? []), step]), controller.signal);
       update(apply(result, usage));
+    } catch (e) {
+      if (!controller.signal.aborted) setError(e instanceof AppError ? e.message : t.errors.unknown);
+    } finally {
+      setRunning(null);
+    }
+  }
+
+  async function quick(from: State) {
+    const controller = new AbortController();
+    abort.current = controller;
+    setError("");
+    setRunning([]);
+    let s = from;
+    const call = async <T,>(path: string, body: unknown, apply: (result: T, usage: StepRecord[]) => Partial<State>) => {
+      const { result, usage } = await runSteps<T>(path, body, (step) => setRunning((r) => [...(r ?? []), step]), controller.signal);
+      const patch = apply(result, usage);
+      s = { ...s, ...patch };
+      // Each result is kept as it arrives, so a later failure does not lose it.
+      update(patch);
+    };
+    try {
+      if (!isCurrent.parsed(s)) {
+        const { resume } = s;
+        await call<ParsedResume>("/api/parse", { resume }, (parsed, usage) => ({ parsed: { ...parsed, from: resume }, facts: parsed.extracted, usage }));
+      }
+      if (!isCurrent.match(s)) {
+        const input = matchInput(s);
+        await call<JobMatch>("/api/match", input, (match, usage) => ({ match: { ...match, from: JSON.stringify(input) }, usage: [...s.usage, ...usage] }));
+      }
+      if (!isCurrent.tailored(s)) {
+        const input = tailorInput(s);
+        await call<Tailored>("/api/tailor", input, (tailored, usage) => ({
+          tailored: { ...tailored, from: JSON.stringify(input) }, claims: tailored.claims, edited: [], usage: [...s.usage, ...usage],
+        }));
+      }
+      update({ step: "pdf" });
     } catch (e) {
       if (!controller.signal.aborted) setError(e instanceof AppError ? e.message : t.errors.unknown);
     } finally {
@@ -93,6 +131,7 @@ export function App({ problem, example }: { problem: string | null; example?: { 
     update,
     error,
     next,
+    quick: () => void quick(s),
     back: () => open(STEPS[STEPS.indexOf(s.step) - 1]!),
     progress: running ? <Progress steps={running.length ? running : [s.step === "check" ? "analyze" : s.step === "questions" ? "tailor" : "extract"]} onCancel={() => abort.current?.abort()} /> : null,
   };
