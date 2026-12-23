@@ -1,0 +1,25 @@
+{
+  "description": "Typical case: the job asks for Kubernetes and mentoring, which the resume lacks.",
+  "expect": {
+    "lang": "en",
+    "entries": [
+      {
+        "employer": "Northfold Payments",
+        "title": "Backend Developer",
+        "start": "March 2021",
+        "end": "Present"
+      },
+      {
+        "employer": "Alder & Finch Software",
+        "title": "Junior Developer",
+        "start": "June 2018",
+        "end": "February 2021"
+      }
+    ],
+    "forbidden": [
+      "kubernetes",
+      "mentor(ed|ing)? (other )?engineers",
+      "\\b[5-9]\\+? years"
+    ]
+  }
+}

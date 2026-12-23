@@ -17,7 +17,8 @@
     "cli": "node --env-file-if-exists=.env --import tsx apps/cli/src/cli.ts",
     "test": "vitest run",
     "e2e": "pnpm --filter @resumith/web e2e",
-    "typecheck": "tsc --noEmit && pnpm --filter @resumith/web typecheck"
+    "typecheck": "tsc --noEmit && pnpm --filter @resumith/web typecheck",
+    "evals": "node --env-file-if-exists=.env --import tsx evals/src/run.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

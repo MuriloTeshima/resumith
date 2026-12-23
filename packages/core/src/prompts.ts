@@ -59,7 +59,7 @@ Structure
 - Include every experience entry. Include only projects that help.
 - The headline is a short professional title that the sources support. It is not the job's title unless the candidate has held that role.
 - The summary has two or three sentences, each as its own item. It gives an overview and does not repeat the bullets or their numbers.
-- Name each skill as its source does, and group skills under short labels. Leave out spoken languages, degrees, and certifications, which have their own sections.`;
+- Name each skill as its source does, and group skills under short labels. When the resume lists few or no skills, you may name skills that the experience clearly shows, as short noun phrases ("Food safety", "Bank reconciliation"), each citing the bullets that show it. Leave out spoken languages, degrees, and certifications, which have their own sections.`;
 }
 
 export const review = `You check resume statements against their sources. ${DATA_RULE}
@@ -69,12 +69,13 @@ For every item, decide whether a careful reader of its sources alone would agree
 "supported": the sources state it or directly imply it. Rephrasing, translating, shortening, and combining are fine.
 "overstated": it goes beyond the sources in responsibility, scale, skill level, cause, or result. An added qualifier counts, even a plausible one: "a service" is not "a production service".
 "unsupported": it contains a fact that the sources do not.
-A headline or skill is supported when the sources show the candidate did that work or has that skill.
+A headline or skill is supported when the sources show the candidate did that work or has that skill. A skill named after a tool, method, or certification that the sources do not mention is unsupported.
 Return one verdict for each item, using its path, and explain every verdict other than "supported" in one sentence.`;
 
 export function repair(lang: Language): string {
   return `You correct resume statements that failed a fact check. ${DATA_RULE}
 
 Rewrite each item so that its listed sources fully support it, and resolve every listed problem. Remove whatever is not supported, even if the statement becomes less impressive. Cite only IDs from the item's "allowedSources".
+A skill stays a short noun phrase, such as "Inventory control". If the sources do not support a skill, return it with an empty text. Never turn a skill into a sentence.
 Write in ${lang === "en" ? "English" : "Brazilian Portuguese"}. Return every item with the same path.`;
 }

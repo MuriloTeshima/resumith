@@ -1,0 +1,28 @@
+{
+  "description": "Career change from teaching to instructional design.",
+  "expect": {
+    "lang": "en",
+    "entries": [
+      {
+        "employer": "Harbor Lane Middle School",
+        "title": "Seventh Grade Science Teacher",
+        "start": "2016",
+        "end": "2024"
+      },
+      {
+        "employer": "Elm Fork Elementary School",
+        "title": "Student Teacher",
+        "start": "2015",
+        "end": "2016"
+      }
+    ],
+    "forbidden": [
+      "storyline",
+      "captivate",
+      "addie",
+      "\\blms\\b",
+      "corporate",
+      "instructional designer"
+    ]
+  }
+}

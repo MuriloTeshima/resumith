@@ -1,0 +1,30 @@
+{
+  "description": "Portuguese resume and English posting, with the output language set by the user.",
+  "lang": "en",
+  "expect": {
+    "lang": "en",
+    "entries": [
+      {
+        "employer": "Maré Alta Sistemas",
+        "title": "Desenvolvedor Front-end Júnior",
+        "start": "ago/2023",
+        "end": "atual"
+      },
+      {
+        "employer": "Maré Alta Sistemas",
+        "title": "Estagiário de Desenvolvimento",
+        "start": "fev/2022",
+        "end": "jul/2023"
+      }
+    ],
+    "forbidden": [
+      "typescript",
+      "graphql",
+      "advanced english",
+      "healthcare software",
+      "wcag",
+      "2\\+? years",
+      "integration tests"
+    ]
+  }
+}

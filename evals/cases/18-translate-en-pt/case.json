@@ -1,0 +1,29 @@
+{
+  "description": "English resume and Portuguese posting. The translation must not assume the candidate's gender.",
+  "expect": {
+    "lang": "pt-BR",
+    "entries": [
+      {
+        "employer": "Northfold Payments",
+        "title": "Backend Developer",
+        "start": "March 2021",
+        "end": "Present"
+      },
+      {
+        "employer": "Alder & Finch Software",
+        "title": "Junior Developer",
+        "start": "June 2018",
+        "end": "February 2021"
+      }
+    ],
+    "forbidden": [
+      "kubernetes",
+      "mentor",
+      "\\bdesenvolvedora?\\b",
+      "\\bengenheir[oa]\\b",
+      "\\bfocad[oa]\\b",
+      "\\bexperiente\\b.*\\b(dedicad|especializad)[oa]\\b",
+      "5 anos"
+    ]
+  }
+}

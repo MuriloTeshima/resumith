@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkClaim, inventedValues, missedLines, type CheckContext, type Claim } from "../src/checks.ts";
+import { checkClaim, inventedValues, missedLines, needsReview, type CheckContext, type Claim } from "../src/checks.ts";
 import { sourceMap, withIds, type ExtractedResume, type Source } from "../src/schema.ts";
 import { containsTerm, unsupportedQuantities } from "../src/text.ts";
 import { fakeResponses } from "../../llm/src/example-responses.ts";
@@ -39,7 +39,6 @@ describe("checkClaim", () => {
     ["a fact from another employer", bullet("Wrote JavaScript tools", ["exp2.b1"])],
     ["a number that only the question mentions", bullet("Used Kubernetes for 5 years", ["ev2"])],
     ["a number beside a product name", bullet("Used Google Analytics 4 for 4 years", ["ev3"])],
-    ["a renamed skill", skill("Program management", ["sg1.s1"])],
   ])("rejects %s", (_, claim) => expect(checkClaim(claim, ctx)).not.toEqual([]));
 });
 
@@ -62,6 +61,19 @@ describe("containsTerm", () => {
     expect(containsTerm("CI/CD pipelines", "ci cd")).toBe(true);
     expect(containsTerm("REST APIs", "REST API")).toBe(true);
   });
+});
+
+it("sends only reworded skills to the review", () => {
+  expect(needsReview(skill("Project management", ["sg1.s1"]), ctx)).toBe(false);
+  expect(needsReview(skill("Program management", ["sg1.s1"]), ctx)).toBe(true);
+  expect(needsReview(skill("Service development", ["exp1.b1"]), ctx)).toBe(true);
+  expect(needsReview(bullet("Built services", ["exp1.b1"]), ctx)).toBe(true);
+});
+
+it("accepts a group name that any source supports", () => {
+  const group = (text: string): Claim => ({ path: "x", kind: "group", text, sources: ["sg1.s1"] });
+  expect(checkClaim(group("JavaScript"), ctx)).toEqual([]);
+  expect(checkClaim(group("AWS"), ctx)).not.toEqual([]);
 });
 
 it("does not turn a negative answer into a source", () => {

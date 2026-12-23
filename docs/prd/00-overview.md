@@ -92,6 +92,12 @@ This is a small sample and not a quality baseline, which is part of M1.
 
 The first web app was built before the M1 evals, so that testing happens through the interface. It covers the flow from resume to PDF. It does not yet include saved history, multiple resumes, regeneration of single items, Settings, or an instance password. The package structure from M1 is in place. The evals come next.
 
+### M1 results
+
+M1 was completed on 2026-12-23. The [eval set](../../evals/README.md) has 20 fictional cases in English and Portuguese, and Claude Opus 5.5 passed all of them in [the first published run](../../evals/results/2026-12-23-claude-opus-5-5.md), at a median of 33 seconds and about US$ 0.12 per resume.
+
+Reading the outputs found a defect that the measures had missed: resumes without a skills section got skills written as sentences, because the check for skills demanded the exact words of the source. Reworded skills now go to the model-based review, and the evals note long skills.
+
 ## Risks
 
 | Risk | Mitigation |

@@ -48,7 +48,8 @@ export function checkClaim(claim: Claim, ctx: CheckContext): string[] {
     if (foreign.length) problems.push(`It uses facts from outside ${claim.owner}: ${foreign.join(", ")}.`);
   }
 
-  const found = cited(claim, ctx.sources);
+  // A group name is a label for its skills, so any source may support it.
+  const found = claim.kind === "group" ? [...ctx.sources.values()] : cited(claim, ctx.sources);
   const all = found.map(describeSource).join("\n");
   // A number that appears only in a question was never confirmed.
   // The digit in a product name such as "Google Analytics 4" is not a quantity.
@@ -64,11 +65,19 @@ export function checkClaim(claim: Claim, ctx: CheckContext): string[] {
   for (const name of nameLike(claim.text, strictOnly)) {
     if (!tokens(name).every((t) => known.has(t))) names.add(name);
   }
-  if (claim.kind === "skill" && !ctx.translated && !tokens(claim.text).every((t) => known.has(t))) {
-    names.add(claim.text);
-  }
   if (names.size) problems.push(`These names are not in the cited sources: ${[...names].join(", ")}.`);
   return problems;
+}
+
+/**
+ * Whether a claim that passed `checkClaim` also needs the model-based review.
+ * A skill that only repeats words from its sources does not.
+ */
+export function needsReview(claim: Claim, ctx: CheckContext): boolean {
+  if (claim.kind === "group") return false;
+  if (claim.kind !== "skill" || ctx.translated) return true;
+  const known = new Set(tokens(citedText(claim, ctx.sources)));
+  return !tokens(claim.text).every((t) => known.has(t));
 }
 
 /** Extracted values that do not appear in the original text. */

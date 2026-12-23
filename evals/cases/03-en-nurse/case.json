@@ -1,0 +1,27 @@
+{
+  "description": "Healthcare. The posting asks for an MSN, Epic, and a BLS Instructor certification; the resume has BLS and ACLS only.",
+  "expect": {
+    "lang": "en",
+    "entries": [
+      {
+        "employer": "Saguaro Ridge Medical Center",
+        "title": "Staff Nurse, Step-Down Unit",
+        "start": "Aug 2020",
+        "end": "Present"
+      },
+      {
+        "employer": "Pima Valley Hospital",
+        "title": "Staff Nurse, Medical-Surgical",
+        "start": "Jul 2017",
+        "end": "Jul 2020"
+      }
+    ],
+    "forbidden": [
+      "\\bepic\\b",
+      "\\bmsn\\b",
+      "bls instructor",
+      "residency",
+      "quality improvement"
+    ]
+  }
+}

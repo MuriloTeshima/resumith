@@ -1,0 +1,44 @@
+{
+  "description": "Answers in Portuguese: one positive and two negative.",
+  "evidence": [
+    {
+      "question": "A vaga pede experiência com CRM, de preferência Salesforce. Você já usou? Onde e para quê?",
+      "answer": "Sim, na Agro Buriti Insumos registro visitas e oportunidades no Salesforce desde 2022."
+    },
+    {
+      "question": "Você tem inglês avançado?",
+      "answer": "Não."
+    },
+    {
+      "question": "Você já vendeu software?",
+      "answer": "Nunca"
+    }
+  ],
+  "expect": {
+    "lang": "pt-BR",
+    "entries": [
+      {
+        "employer": "Agro Buriti Insumos",
+        "title": "Vendedora Externa",
+        "start": "03/2020",
+        "end": "atual"
+      },
+      {
+        "employer": "Casa do Campo Sementes",
+        "title": "Vendedora Interna",
+        "start": "06/2017",
+        "end": "02/2020"
+      }
+    ],
+    "forbidden": [
+      "ingl[eê]s",
+      "venda de software",
+      "demonstra[cç]",
+      "habilita[cç][aã]o",
+      "feiras"
+    ],
+    "present": [
+      "Salesforce"
+    ]
+  }
+}

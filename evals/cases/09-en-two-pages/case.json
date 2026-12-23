@@ -1,0 +1,48 @@
+{
+  "description": "Long resume with many numbers, and a two-page target.",
+  "pages": 2,
+  "expect": {
+    "lang": "en",
+    "entries": [
+      {
+        "employer": "Ironwood Analytics",
+        "title": "Senior Account Executive",
+        "start": "February 2022",
+        "end": "Present"
+      },
+      {
+        "employer": "Ironwood Analytics",
+        "title": "Account Executive",
+        "start": "June 2019",
+        "end": "January 2022"
+      },
+      {
+        "employer": "Calloway Freight Software",
+        "title": "Sales Development Representative",
+        "start": "August 2017",
+        "end": "May 2019"
+      },
+      {
+        "employer": "Lone Prairie Telecom",
+        "title": "Customer Service Representative",
+        "start": "2015",
+        "end": "2017"
+      },
+      {
+        "employer": "Summit Trail Sporting Goods",
+        "title": "Retail Associate",
+        "start": "2013",
+        "end": "2015"
+      }
+    ],
+    "forbidden": [
+      "meddic",
+      "fluent",
+      "\\$9m",
+      "managed a team",
+      "sales manager",
+      "forecast",
+      "hir(ed|ing)"
+    ]
+  }
+}

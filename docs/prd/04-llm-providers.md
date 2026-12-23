@@ -64,6 +64,7 @@ The first implementation uses the [Vercel AI SDK](https://ai-sdk.dev) to avoid m
 
 Evals are how the project detects that a prompt or model change made results worse.
 
+- **Where:** the cases, the runner, and the published results are in [`evals/`](../../evals/README.md).
 - **Dataset:** at least 20 resume and posting pairs for v0.1, in English and Portuguese, across several professions and levels of experience. All people are fictional. Real resumes are never accepted, even in anonymized form.
 - **Automatic measures:** schema validity, unsupported claims, warnings per resume, coverage of supported keywords, length, tokens, and duration.
 - **Human review:** a sample scored for clarity, relevance, and natural tone before each release.

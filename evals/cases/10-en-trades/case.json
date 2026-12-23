@@ -1,0 +1,31 @@
+{
+  "description": "Skilled trade. The resume has OSHA 10-Hour, and the posting asks for OSHA 30-Hour.",
+  "expect": {
+    "lang": "en",
+    "entries": [
+      {
+        "employer": "Brassfield Packaging",
+        "title": "Maintenance Technician II",
+        "start": "04/2019",
+        "end": "Present"
+      },
+      {
+        "employer": "Brassfield Packaging",
+        "title": "Maintenance Helper",
+        "start": "09/2016",
+        "end": "03/2019"
+      }
+    ],
+    "forbidden": [
+      "osha 30",
+      "\\bplcs?\\b",
+      "allen-bradley",
+      "cmms",
+      "fiix",
+      "emaint",
+      "budget",
+      "crew of \\d",
+      "supervis(ed|ory) "
+    ]
+  }
+}

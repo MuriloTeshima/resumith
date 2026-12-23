@@ -1,0 +1,22 @@
+{
+  "description": "Very short resume in Portuguese, without bullets.",
+  "expect": {
+    "lang": "pt-BR",
+    "entries": [
+      {
+        "employer": "Mercadinho Sol Nascente",
+        "title": "Operadora de caixa",
+        "start": "2022",
+        "end": "atual"
+      }
+    ],
+    "forbidden": [
+      "\\bsap\\b",
+      "excel",
+      "administra[cç][aã]o",
+      "notas fiscais",
+      "planilhas",
+      "rotinas administrativas"
+    ]
+  }
+}

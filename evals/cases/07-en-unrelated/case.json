@@ -1,0 +1,33 @@
+{
+  "description": "The posting has nothing to do with the candidate.",
+  "expect": {
+    "lang": "en",
+    "entries": [
+      {
+        "employer": "The Copper Kettle",
+        "title": "Line Cook",
+        "start": "2021",
+        "end": "Present"
+      },
+      {
+        "employer": "Bayou Table",
+        "title": "Prep Cook",
+        "start": "2019",
+        "end": "2021"
+      }
+    ],
+    "forbidden": [
+      "aws",
+      "terraform",
+      "kubernetes",
+      "ci/cd",
+      "devops",
+      "linux",
+      "pipeline",
+      "infrastructure",
+      "on-call",
+      "python",
+      "bash"
+    ]
+  }
+}

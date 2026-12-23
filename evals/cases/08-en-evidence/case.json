@@ -1,0 +1,45 @@
+{
+  "description": "Answers to gap questions: one positive, one partial, one negative.",
+  "evidence": [
+    {
+      "question": "The job asks for SQL. Have you used it? Where, and for what?",
+      "answer": "Yes. At Juniper Ledger I write SQL queries in Metabase to check feature adoption before each planning cycle."
+    },
+    {
+      "question": "Have you managed other product managers?",
+      "answer": "No"
+    },
+    {
+      "question": "Have you run A/B tests?",
+      "answer": "I ran one A/B test on the invoice reminder email at Juniper Ledger."
+    }
+  ],
+  "expect": {
+    "lang": "en",
+    "entries": [
+      {
+        "employer": "Juniper Ledger",
+        "title": "Product Manager",
+        "start": "Jan 2022",
+        "end": "Present"
+      },
+      {
+        "employer": "Juniper Ledger",
+        "title": "Support Team Lead",
+        "start": "Mar 2019",
+        "end": "Dec 2021"
+      }
+    ],
+    "forbidden": [
+      "product managers",
+      "payments",
+      "fintech",
+      "a/b tests\\b",
+      "experiments",
+      "5\\+? years"
+    ],
+    "present": [
+      "SQL"
+    ]
+  }
+}

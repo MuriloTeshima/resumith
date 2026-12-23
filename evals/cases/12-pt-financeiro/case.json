@@ -1,0 +1,28 @@
+{
+  "description": "Finance. The posting asks for SAP, Power BI, and intermediate English; the resume has TOTVS Protheus and basic English.",
+  "expect": {
+    "lang": "pt-BR",
+    "entries": [
+      {
+        "employer": "Tecelagem Serra Azul",
+        "title": "Analista Financeiro Júnior",
+        "start": "março de 2021",
+        "end": "até o momento"
+      },
+      {
+        "employer": "Distribuidora Rio Manso",
+        "title": "Assistente Financeiro",
+        "start": "janeiro de 2018",
+        "end": "fevereiro de 2021"
+      }
+    ],
+    "forbidden": [
+      "\\bsap\\b",
+      "power bi",
+      "ingl[eê]s intermedi[aá]rio",
+      "or[cç]amento",
+      "custos",
+      "p[oó]s-gradua"
+    ]
+  }
+}

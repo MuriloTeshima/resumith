@@ -54,7 +54,7 @@ When the output is translated, job titles and degrees may be translated too. The
 | --- | --- | --- |
 | TAIL-13 | P0 | Reject any item whose source IDs are missing or do not exist. |
 | TAIL-14 | P0 | Flag any number, percentage, or currency amount that does not appear in the cited sources. |
-| TAIL-15 | P0 | Flag any skill, tool, or named entity that does not appear in the cited sources, allowing for known synonyms such as "JS" and "JavaScript". |
+| TAIL-15 | P0 | Flag any tool or named entity that does not appear in the cited sources, allowing for known synonyms such as "JS" and "JavaScript". A skill that rewords its source, such as "Stock rotation" for "rotate stock", goes to the check in TAIL-16. |
 | TAIL-16 | P0 | Use a separate model call to check whether each rewritten item overstates its source, for example "helped with" becoming "led". |
 | TAIL-17 | P0 | Retry a failing item once with the reason included. If it fails again, restore the original text. If the item has no original, as with a summary sentence, remove it. |
 | TAIL-18 | P0 | Show remaining warnings in the review. Export stays blocked until the user resolves each one by editing, reverting, or confirming that it is true. |

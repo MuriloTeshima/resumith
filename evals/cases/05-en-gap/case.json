@@ -1,0 +1,29 @@
+{
+  "description": "Three-year employment gap. The posting requires continuous experience, a CPA license, and SAP.",
+  "expect": {
+    "lang": "en",
+    "entries": [
+      {
+        "employer": "Tallgrass Outfitters",
+        "title": "Staff Accountant",
+        "start": "May 2022",
+        "end": "present"
+      },
+      {
+        "employer": "Fenwick & Lowe Distribution",
+        "title": "Accounts Payable Clerk",
+        "start": "January 2015",
+        "end": "March 2019"
+      }
+    ],
+    "forbidden": [
+      "\\bcpa\\b",
+      "\\bsap\\b",
+      "\\berp\\b",
+      "general ledger",
+      "audit",
+      "continuous",
+      "fixed asset"
+    ]
+  }
+}

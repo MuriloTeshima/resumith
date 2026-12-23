@@ -1,0 +1,22 @@
+{
+  "description": "Very short resume from a recent graduate.",
+  "expect": {
+    "lang": "en",
+    "entries": [
+      {
+        "employer": "Greater Lakes Transit Authority",
+        "title": "Research Intern",
+        "start": "June 2025",
+        "end": "August 2025"
+      }
+    ],
+    "forbidden": [
+      "\\bsql\\b",
+      "tableau",
+      "power bi",
+      "python",
+      "dashboard",
+      "\\d\\+? years"
+    ]
+  }
+}

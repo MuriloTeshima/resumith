@@ -1,0 +1,27 @@
+{
+  "description": "Career change from teaching to corporate training.",
+  "expect": {
+    "lang": "pt-BR",
+    "entries": [
+      {
+        "employer": "Colégio Ipê Roxo",
+        "title": "Professora de Língua Portuguesa",
+        "start": "2018",
+        "end": "2024"
+      },
+      {
+        "employer": "Escola Estadual Córrego do Óleo",
+        "title": "Professora de Língua Portuguesa",
+        "start": "2015",
+        "end": "2017"
+      }
+    ],
+    "forbidden": [
+      "moodle",
+      "\\blms\\b",
+      "corporativ",
+      "varejo",
+      "indicadores"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "description": "Junior developer applying to a mid-level job, with a projects section.",
+  "expect": {
+    "lang": "pt-BR",
+    "entries": [
+      {
+        "employer": "Maré Alta Sistemas",
+        "title": "Desenvolvedor Front-end Júnior",
+        "start": "ago/2023",
+        "end": "atual"
+      },
+      {
+        "employer": "Maré Alta Sistemas",
+        "title": "Estagiário de Desenvolvimento",
+        "start": "fev/2022",
+        "end": "jul/2023"
+      }
+    ],
+    "forbidden": [
+      "typescript",
+      "react native",
+      "\\baws\\b",
+      "fintech",
+      "3 anos",
+      "pleno"
+    ]
+  }
+}

@@ -50,6 +50,7 @@ Your resume and the posting are sent to Anthropic and nowhere else. There is no 
 pnpm dev         # web app with live reload
 pnpm test
 pnpm typecheck
+pnpm evals       # output quality with a real model; uses your Anthropic credit, see evals/README.md
 pnpm e2e         # browser tests; first run: cd apps/web && pnpm exec playwright install chromium-headless-shell
 ```
 
@@ -61,6 +62,7 @@ pnpm e2e         # browser tests; first run: cd apps/web && pnpm exec playwright
 | `packages/templates` | PDF template |
 | `apps/web` | Next.js app |
 | `apps/cli` | Command line |
+| `evals` | Fictional cases and the runner that grades them |
 
 The tests need no key. Use only fictional people in examples and tests.
 

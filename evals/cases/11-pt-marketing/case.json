@@ -1,0 +1,29 @@
+{
+  "description": "Typical case in Portuguese.",
+  "expect": {
+    "lang": "pt-BR",
+    "entries": [
+      {
+        "employer": "Casa Aroeira",
+        "title": "Analista de Marketing Pleno",
+        "start": "fev. 2022",
+        "end": "atual"
+      },
+      {
+        "employer": "Grupo Ipê Amarelo",
+        "title": "Assistente de Marketing",
+        "start": "2019",
+        "end": "2022"
+      }
+    ],
+    "forbidden": [
+      "analytics",
+      "\\bsql\\b",
+      "rd station",
+      "testes? a/b",
+      "com[eé]rcio eletr[oô]nico",
+      "e-commerce",
+      "loja virtual"
+    ]
+  }
+}

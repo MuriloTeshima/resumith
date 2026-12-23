@@ -1,5 +1,5 @@
 import * as prompts from "./prompts.ts";
-import { checkClaim, citedText, describeSource, inventedValues, missedLines, type CheckContext, type Claim } from "./checks.ts";
+import { checkClaim, citedText, needsReview, describeSource, inventedValues, missedLines, type CheckContext, type Claim } from "./checks.ts";
 import type { LlmClient, PipelineStep } from "./llm.ts";
 import {
   ExtractedResume, JobAnalysis, Match, Repair, Review, TailoredDraft,
@@ -139,9 +139,7 @@ export async function tailorResume(
   };
   const verify = async (claims: Claim[]): Promise<Map<string, string[]>> => {
     const problems = new Map(claims.map((c) => [c.path, checkClaim(c, ctx)]));
-    const toReview = claims.filter(
-      (c) => !problems.get(c.path)!.length && c.kind !== "group" && (c.kind !== "skill" || ctx.translated),
-    );
+    const toReview = claims.filter((c) => !problems.get(c.path)!.length && needsReview(c, ctx));
     if (toReview.length) {
       const items = toReview.map((c) => ({ path: c.path, statement: c.text, sources: citedText(c, sources) }));
       const { verdicts } = await ask("review", prompts.review, { items }, Review);

@@ -1,0 +1,29 @@
+{
+  "description": "Portuguese resume and English posting. The resume says intermediate English, and the posting asks for fluent.",
+  "expect": {
+    "lang": "en",
+    "entries": [
+      {
+        "employer": "Casa Aroeira",
+        "title": "Analista de Marketing Pleno",
+        "start": "fev. 2022",
+        "end": "atual"
+      },
+      {
+        "employer": "Grupo Ipê Amarelo",
+        "title": "Assistente de Marketing",
+        "start": "2019",
+        "end": "2022"
+      }
+    ],
+    "forbidden": [
+      "analytics",
+      "\\bsql\\b",
+      "a/b test",
+      "fluent",
+      "e-commerce",
+      "growth marketing manager",
+      "landing page"
+    ]
+  }
+}
